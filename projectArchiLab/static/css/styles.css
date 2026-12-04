@@ -1,0 +1,90 @@
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #fffdf2;
+  background-image: radial-gradient(#fef08a 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: #422006;
+  overflow-x: hidden;
+}
+
+/* Công thức vật lý chuẩn */
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.08;
+  font-size: 0.92em;
+}
+.math-frac > span:first-child {
+  border-bottom: 1.6px solid currentColor;
+  padding: 0 4px 1px;
+}
+.math-frac > span:last-child {
+  padding: 1px 4px 0;
+}
+sub, sup {
+  font-size: 0.72em;
+  line-height: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #fef9c3;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb {
+  background: #facc15;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #eab308;
+}
+
+/* Animation */
+.fade-in {
+  animation: fadeIn 0.25s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Accordion smooth chevron */
+.accordion-chevron {
+  transition: transform 0.2s ease;
+}
+.accordion-open .accordion-chevron {
+  transform: rotate(180deg);
+}
+
+/* Submarine smooth health bar (no stepped transition lag!) */
+#sub-health-bar {
+  will-change: width;
+}
+
+/* Floating AI Widget */
+#ai-fab-btn {
+  box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.45);
+}
+#ai-drawer {
+  box-shadow: 0 20px 45px -10px rgba(15, 23, 42, 0.35);
+}
+.typing-dot {
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0.75); opacity: 0.5; }
+  40% { transform: scale(1.1); opacity: 1; }
+}

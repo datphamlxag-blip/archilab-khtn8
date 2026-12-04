@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArchiLab AI</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- KaTeX for crisp LaTeX rendering in AI Tutor -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-[#fffef7]/95 backdrop-blur-md border-b-2 border-yellow-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-300 via-amber-400 to-orange-400 text-amber-950 flex items-center justify-center shadow-md border border-yellow-200 shrink-0">
+            <i class="fa-solid fa-atom text-xl"></i>
+          </div>
+          <div>
+            <h1 class="text-base sm:text-lg font-extrabold text-amber-950 leading-tight">ArchiLab</h1>
+          </div>
+        </div>
+
+        <!-- Account / Auth Bar -->
+        <div id="auth-header-bar" class="flex items-center gap-2 self-end md:self-auto flex-wrap">
+          <!-- Rendered dynamically by auth.js -->
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="flex gap-1.5 sm:gap-2 overflow-x-auto pb-2.5 pt-1 -mx-1 px-1" aria-label="Tabs">
+        <button id="tab-btn-knowledge" onclick="switchMainTab('knowledge')" class="tab-nav-btn flex-1 sm:flex-none whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2 bg-yellow-300 text-amber-950 border border-amber-400 shadow-sm">
+          <i class="fa-solid fa-book-open"></i>
+          <span>1.Kiến thức chung</span>
+        </button>
+        <button id="tab-btn-games" onclick="switchMainTab('games')" class="tab-nav-btn flex-1 sm:flex-none whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2 bg-yellow-50 text-amber-900 border border-yellow-200 hover:bg-yellow-100">
+          <i class="fa-solid fa-anchor"></i>
+          <span>2. Trò chơi</span>
+        </button>
+        <button id="tab-btn-lab" onclick="switchMainTab('lab')" class="tab-nav-btn flex-1 sm:flex-none whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2 bg-yellow-50 text-amber-900 border border-yellow-200 hover:bg-yellow-100">
+          <i class="fa-solid fa-flask-vial"></i>
+          <span>3. Mô phỏng thí nghiệm</span>
+        </button>
+        <button id="tab-btn-teacher" onclick="switchMainTab('teacher')" class="hidden tab-nav-btn flex-1 sm:flex-none whitespace-nowrap px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition-all flex items-center justify-center gap-2 bg-orange-100 text-orange-950 border border-orange-300 hover:bg-orange-200">
+          <i class="fa-solid fa-chalkboard-user"></i>
+          <span>4. Quản trị giáo viên</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-24">
+
+    <!-- ======================================================= -->
+    <!-- TAB 1: TRANG CHỦ (3 PHẦN DẠNG SỔ NỘI DUNG + QUIZ + BXH)  --> 
+    <!-- ======================================================= -->
+    <section id="tab-knowledge" class="fade-in space-y-6">
+      <!-- 3 Mục lớn ở Trang chủ -->
+      <div id="knowledge-overview" class="space-y-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Phần 1: Kiến thức chung -->
+          <div onclick="openKnowledgeSection('lessons')" class="cursor-pointer group bg-white rounded-3xl p-5 border-2 border-yellow-200 hover:border-yellow-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-yellow-100 text-amber-700 flex items-center justify-center text-2xl group-hover:bg-yellow-300 transition-colors">
+                <i class="fa-solid fa-graduation-cap"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-black uppercase text-amber-600 tracking-wider">Phần 1</span>
+                <h3 class="text-base font-extrabold text-amber-950">Kiến thức chung</h3>
+              </div>
+              <p class="text-xs text-amber-900/80 leading-relaxed">
+                Đọc lý thuyết từng bài học (bấm xem chi tiết) và làm trắc nghiệm (Lý thuyết, Công thức, Đơn vị, Nguyên lý, Thực tiễn) tích xu combo.
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-yellow-100 flex items-center justify-between text-xs font-bold text-amber-700">
+              <span id="overview-lesson-count">Đang tải...</span>
+              <span class="flex items-center gap-1 group-hover:translate-x-1 transition-transform">Mở mục <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <!-- Phần 2: Tóm tắt công thức & đổi đơn vị SI -->
+          <div onclick="openKnowledgeSection('summaries')" class="cursor-pointer group bg-white rounded-3xl p-5 border-2 border-yellow-200 hover:border-yellow-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl group-hover:bg-amber-300 transition-colors">
+                <i class="fa-solid fa-calculator"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-black uppercase text-amber-600 tracking-wider">Phần 2</span>
+                <h3 class="text-base font-extrabold text-amber-950">Tóm tắt công thức và đổi đơn vị SI</h3>
+              </div>
+              <p class="text-xs text-amber-900/80 leading-relaxed">
+                Tra cứu nhanh từng công thức cốt lõi và công cụ quy đổi chuẩn SI (cm² → m², cm³ → m³, g/cm³ → kg/m³).
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-yellow-100 flex items-center justify-between text-xs font-bold text-amber-700">
+              <span id="overview-summary-count">Đang tải...</span>
+              <span class="flex items-center gap-1 group-hover:translate-x-1 transition-transform">Mở mục <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+
+          <!-- Phần 3: Tham khảo chế tạo sản phẩm STEM -->
+          <div onclick="openKnowledgeSection('stem')" class="cursor-pointer group bg-white rounded-3xl p-5 border-2 border-yellow-200 hover:border-yellow-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="w-12 h-12 rounded-2xl bg-orange-100 text-orange-700 flex items-center justify-center text-2xl group-hover:bg-orange-300 transition-colors">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-black uppercase text-amber-600 tracking-wider">Phần 3</span>
+                <h3 class="text-base font-extrabold text-amber-950">Tham khảo chế tạo sản phẩm STEM</h3>
+              </div>
+              <p class="text-xs text-amber-900/80 leading-relaxed">
+                Các dự án thực hành Tàu ngầm mini, Tỷ trọng kế, Đài phun nước áp suất (bấm từng dự án để xem chi tiết &amp; video).
+              </p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-yellow-100 flex items-center justify-between text-xs font-bold text-amber-700">
+              <span id="overview-stem-count">Đang tải...</span>
+              <span class="flex items-center gap-1 group-hover:translate-x-1 transition-transform">Mở mục <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2 Bảng xếp hạng ngay trên Trang chủ: Học tập (Xu) & Giải cứu tàu ngầm -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- BXH Học tập (Xu) -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-yellow-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-amber-950 flex items-center gap-2">
+                  <i class="fa-solid fa-trophy text-amber-500"></i>
+                  <span>BXH Xu ôn tập Kiến thức</span>
+                </h3>
+                <p class="text-[11px] text-amber-800/80">Đúng 1 câu +1 xu • Combo từ 3 câu +2 xu/câu</p>
+              </div>
+              <button onclick="loadCoinLeaderboard()" class="px-2.5 py-1.5 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-amber-950 text-xs font-bold border border-yellow-300" title="Làm mới BXH Xu">
+                <i class="fa-solid fa-rotate"></i>
+              </button>
+            </div>
+            <div id="coin-leaderboard-list" class="space-y-2"></div>
+          </div>
+
+          <!-- BXH Giải cứu tàu ngầm -->
+          <div class="bg-white rounded-3xl p-5 border-2 border-cyan-200 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                  <i class="fa-solid fa-ranking-star text-cyan-600"></i>
+                  <span>BXH Giải cứu tàu ngầm</span>
+                </h3>
+                <p class="text-[11px] text-slate-500">Thành tích điểm cao nhất của người chơi</p>
+              </div>
+              <button onclick="loadSubmarineLeaderboard()" class="px-2.5 py-1.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 text-xs font-bold border border-cyan-200" title="Làm mới BXH Tàu ngầm">
+                <i class="fa-solid fa-rotate"></i>
+              </button>
+            </div>
+            <div id="home-submarine-leaderboard-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chi tiết từng phần (Accordion sổ nội dung) -->
+      <div id="knowledge-details" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <button onclick="backToKnowledgeOverview()" class="px-3.5 py-2 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-amber-950 text-xs font-extrabold border border-yellow-300 flex items-center gap-1.5 transition-all">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Quay lại Trang chủ (3 phần)</span>
+          </button>
+          <span class="text-xs text-amber-800 font-semibold">Bấm vào tiêu đề từng mục để xem chi tiết</span>
+        </div>
+
+        <!-- Phần 1: Danh sách bài học dạng sổ nội dung -->
+        <div id="sec-lessons" class="hidden space-y-4">
+          <div class="border-b border-yellow-200 pb-2">
+            <h3 class="text-lg font-extrabold text-amber-950">Phần 1: Kiến thức chung (KHTN 8)</h3>
+            <p class="text-xs text-amber-800">Bấm "Xem chi tiết" ở từng bài học để đọc lý thuyết, sau đó bấm làm trắc nghiệm để nhận xu!</p>
+          </div>
+          <div id="lessons-accordion-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Phần 2: Tóm tắt công thức & đổi đơn vị SI (Accordion) -->
+        <div id="sec-summaries" class="hidden space-y-4">
+          <div class="border-b border-yellow-200 pb-2">
+            <h3 class="text-lg font-extrabold text-amber-950">Phần 2: Tóm tắt công thức và Đổi đơn vị SI</h3>
+            <p class="text-xs text-amber-800">Bấm vào từng tiêu đề công thức hoặc bộ quy đổi SI để xem chi tiết.</p>
+          </div>
+          <!-- Accordion Công cụ đổi đơn vị SI nhanh -->
+          <div class="bg-white rounded-2xl border-2 border-amber-200 overflow-hidden shadow-sm">
+            <button type="button" onclick="toggleAccordion('acc-si-converter')" class="w-full px-4 py-3.5 bg-amber-50 hover:bg-amber-100/70 flex items-center justify-between text-left transition">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-xl bg-amber-200 text-amber-950 flex items-center justify-center font-black text-sm"><i class="fa-solid fa-right-left"></i></span>
+                <div>
+                  <h4 class="text-sm font-extrabold text-amber-950">Công cụ đổi đơn vị chuẩn SI trực tuyến</h4>
+                  <p class="text-[11px] text-amber-800">Đổi nhanh cm² → m², cm³ → m³, g/cm³ → kg/m³</p>
+                </div>
+              </div>
+              <span class="px-3 py-1 rounded-lg bg-white border border-amber-300 text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
+                <span>Xem chi tiết</span>
+                <i id="chev-acc-si-converter" class="fa-solid fa-chevron-down accordion-chevron"></i>
+              </span>
+            </button>
+            <div id="acc-si-converter" class="hidden p-4 border-t border-amber-100 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div>
+                  <label class="block text-xs font-bold text-amber-950 mb-1">Phép quy đổi</label>
+                  <select id="si-conv-type" onchange="runSiConverter()" class="w-full rounded-xl border border-yellow-300 px-3 py-2 text-xs font-semibold bg-yellow-50/40">
+                    <option value="cm2_m2">Diện tích: cm² → m² (÷ 10 000)</option>
+                    <option value="cm3_m3">Thể tích: cm³ / mL → m³ (÷ 1 000 000)</option>
+                    <option value="l_m3">Thể tích: Lít / dm³ → m³ (÷ 1 000)</option>
+                    <option value="cm_m">Độ sâu: cm → m (÷ 100)</option>
+                    <option value="g_kg">Khối lượng: g → kg (÷ 1 000)</option>
+                    <option value="gcm3_kgm3">KLR: g/cm³ → kg/m³ (× 1 000)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-amber-950 mb-1">Giá trị cần đổi</label>
+                  <input id="si-conv-input" type="number" step="any" placeholder="VD: 200" oninput="runSiConverter()" class="w-full rounded-xl border border-yellow-300 px-3 py-2 text-xs font-bold" />
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                  <span class="text-[10px] font-bold uppercase text-amber-700 block">Kết quả SI</span>
+                  <div id="si-conv-result" class="text-sm font-black text-amber-950">Nhập số để đổi...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div id="summaries-accordion-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Phần 3: Dự án STEM (Accordion) -->
+        <div id="sec-stem" class="hidden space-y-4">
+          <div class="border-b border-yellow-200 pb-2">
+            <h3 class="text-lg font-extrabold text-amber-950">Phần 3: Tham khảo chế tạo sản phẩm STEM</h3>
+            <p class="text-xs text-amber-800">Bấm "Xem chi tiết" ở từng dự án để xem vật liệu, các bước chế tạo và video hướng dẫn.</p>
+          </div>
+          <div id="stem-accordion-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 2: TRÒ CHƠI "GIẢI CỨU TÀU NGẦM" + BẢNG XẾP HẠNG    -->
+    <!-- ======================================================= -->
+    <section id="tab-games" class="hidden fade-in space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Cột trái (8 cột): Màn hình chơi Giải cứu tàu ngầm -->
+        <div class="lg:col-span-8 bg-slate-950 rounded-3xl p-4 sm:p-5 border-4 border-cyan-500/50 shadow-2xl space-y-4 text-white relative overflow-hidden">
+          <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-cyan-900/35 via-slate-950 to-black"></div>
+
+          <!-- Header & Thanh máu (Oxy/Giáp tàu) luôn cố định trên cùng khi đang chơi -->
+          <div class="sticky top-0 z-20 bg-slate-950/95 backdrop-blur-md rounded-2xl border border-cyan-500/40 p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400 flex items-center justify-center text-cyan-300 text-xl">
+                  <i class="fa-solid fa-anchor"></i>
+                </div>
+                <div>
+                  <h2 class="text-base sm:text-lg font-black text-cyan-300 tracking-wide">GIẢI CỨU TÀU NGẦM</h2>
+                  <p class="text-[11px] text-slate-300">Trả lời đúng để bơm xả khoang dằn ($F_A &gt; P$) đưa tàu nổi lên an toàn!</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-bold">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-cyan-500/40 text-cyan-300">Độ sâu: <strong id="sub-depth-val">80 m</strong></span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-emerald-500/40 text-emerald-300">Combo: <strong id="sub-streak-val">0</strong></span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-amber-500/40 text-amber-300">Điểm: <strong id="sub-score-val">0</strong></span>
+              </div>
+            </div>
+
+            <!-- THANH MÁU / OXY TỤT LIÊN TỤC THEO THỜI GIAN (LUÔN HIỂN THỊ KHI CHƠI) -->
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs font-extrabold">
+                <span class="text-rose-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-heart-pulse text-rose-400 animate-pulse"></i>
+                  <span>Thanh Máu / Dưỡng khí tàu ngầm</span>
+                </span>
+                <span id="sub-health-text" class="font-mono text-rose-200">100.0%</span>
+              </div>
+              <div class="w-full h-4 bg-slate-800 rounded-full overflow-hidden border border-rose-500/60 p-0.5 shadow-inner">
+                <div id="sub-health-bar" class="h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-400 to-emerald-400" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Khu vực mô phỏng tàu ngầm gọn gàng để không che khuất câu hỏi -->
+          <div class="relative z-10 w-full h-36 rounded-2xl border border-cyan-700/60 bg-gradient-to-b from-sky-950 via-slate-900 to-slate-950 overflow-hidden">
+            <div class="absolute inset-x-0 top-3 border-b border-cyan-400/20 text-[10px] text-cyan-300/70 pl-2">Mặt thoáng (0 m • An toàn)</div>
+            <div class="absolute inset-x-0 bottom-3 border-t border-rose-400/20 text-[10px] text-rose-300/70 pl-2">Đáy vực (100 m • Nguy hiểm)</div>
+
+            <div id="sub-vessel" class="absolute left-1/2 -translate-x-1/2 transition-all duration-700 ease-out flex flex-col items-center" style="top: 62%;">
+              <div class="relative w-32 h-11 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 rounded-full border-2 border-yellow-200 shadow-lg flex items-center justify-center">
+                <div class="absolute -top-3 w-6 h-4 bg-amber-500 rounded-t-md border-t-2 border-x-2 border-yellow-200"></div>
+                <div class="flex gap-2.5">
+                  <div class="w-3.5 h-3.5 rounded-full bg-cyan-200 border-2 border-slate-900"></div>
+                  <div class="w-3.5 h-3.5 rounded-full bg-cyan-200 border-2 border-slate-900"></div>
+                  <div class="w-3.5 h-3.5 rounded-full bg-cyan-200 border-2 border-slate-900"></div>
+                </div>
+              </div>
+              <span id="sub-press-badge" class="mt-1 px-2 py-0.5 rounded-full bg-slate-900/90 text-[10px] font-mono text-cyan-300 border border-cyan-400/60">Áp suất: 900.000 Pa</span>
+            </div>
+          </div>
+
+          <!-- Màn hình bắt đầu -->
+          <div id="sub-start-view" class="relative z-10 bg-slate-900/90 rounded-2xl border border-cyan-500/40 p-6 text-center space-y-3">
+            <h3 class="text-lg font-extrabold text-white">Sẵn sàng giải cứu tàu ngầm?</h3>
+            <p class="text-xs text-slate-300 max-w-md mx-auto">Thanh máu sẽ tụt từ từ liên tục theo thời gian. Trả lời đúng để tàu nổi lên và hồi thêm máu, sai sẽ tụt độ sâu và mất máu!</p>
+            <button onclick="startSubmarineGame()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-lg transition-all">
+              <i class="fa-solid fa-play mr-2"></i>Bắt đầu Giải cứu tàu ngầm
+            </button>
+          </div>
+
+          <!-- Khu vực câu hỏi -->
+          <div id="sub-mission-panel" class="hidden relative z-10 bg-slate-900/90 rounded-2xl border border-cyan-500/40 p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span id="sub-q-badge" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 border border-cyan-400 text-cyan-300 text-xs font-black">Câu 1 / 5</span>
+              <button onclick="startSubmarineGame()" class="text-xs text-slate-400 hover:text-white"><i class="fa-solid fa-rotate-right mr-1"></i>Chơi lại</button>
+            </div>
+            <h4 id="sub-q-title" class="text-sm sm:text-base font-bold text-white leading-relaxed"></h4>
+            <div id="sub-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div id="sub-feedback" class="hidden p-3 rounded-xl text-xs font-bold border"></div>
+          </div>
+
+          <!-- Kết quả kết thúc -->
+          <div id="sub-end-view" class="hidden relative z-10 bg-slate-900/95 rounded-2xl border-2 border-cyan-400 p-6 text-center space-y-3">
+            <div id="sub-end-icon" class="w-14 h-14 mx-auto rounded-full flex items-center justify-center text-2xl"></div>
+            <h3 id="sub-end-title" class="text-xl font-black text-white"></h3>
+            <p id="sub-end-desc" class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto"></p>
+            <button onclick="startSubmarineGame()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-extrabold text-sm shadow-lg">
+              <i class="fa-solid fa-rotate-right mr-2"></i>Chơi lượt mới
+            </button>
+          </div>
+        </div>
+
+        <!-- Cột phải (4 cột): Bảng xếp hạng Giải cứu tàu ngầm -->
+        <div class="lg:col-span-4 bg-white rounded-3xl p-5 border-2 border-cyan-200 shadow-sm space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                <i class="fa-solid fa-ranking-star text-cyan-600"></i>
+                <span>BXH Giải cứu tàu ngầm</span>
+              </h3>
+              <p class="text-xs text-slate-500">Top điểm cao nhất của người chơi</p>
+            </div>
+            <button onclick="loadSubmarineLeaderboard()" class="px-2.5 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 text-cyan-800 text-xs font-bold border border-cyan-200">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+          </div>
+          <div id="submarine-leaderboard-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 3: MÔ PHỎNG PHET & LAB 2D                          -->
+    <!-- ======================================================= -->
+    <section id="tab-lab" class="hidden fade-in space-y-5">
+      <div id="lab-card" class="bg-white rounded-2xl border-2 border-yellow-200 shadow-sm p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <h2 class="font-extrabold text-amber-950 text-base flex items-center gap-2">
+              <i class="fa-solid fa-flask text-amber-600"></i>
+              <span>Phòng thí nghiệm PhET &amp; Lab 2D</span>
+            </h2>
+            <span id="sim-engine-badge" class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-200 text-[10px] font-extrabold">PhET Colorado HTML5</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="setSimMode('density')" id="sim-tab-density" class="sim-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-yellow-300 text-amber-950 border border-amber-400">PhET: D = m/V</button>
+            <button onclick="setSimMode('liquid')" id="sim-tab-liquid" class="sim-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-yellow-50 text-amber-900 border border-yellow-200">PhET: p = d·h</button>
+            <button onclick="setSimMode('archimedes')" id="sim-tab-archimedes" class="sim-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-yellow-50 text-amber-900 border border-yellow-200">PhET: F<sub>A</sub> = d·V</button>
+            <button onclick="setSimMode('solid')" id="sim-tab-solid" class="sim-mode-btn px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-yellow-50 text-amber-900 border border-yellow-200">Lab 2D: p = F/S</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-yellow-50/80 px-3 py-2 rounded-xl border border-yellow-200 text-xs">
+          <div class="inline-flex items-center bg-white p-0.5 rounded-lg border border-yellow-300">
+            <button id="btn-engine-phet" onclick="setSimEngine('phet')" class="px-2.5 py-1 rounded-md font-extrabold text-[11px] bg-yellow-300 text-amber-950">PhET Chính thức</button>
+            <button id="btn-engine-canvas" onclick="setSimEngine('canvas')" class="px-2.5 py-1 rounded-md font-bold text-[11px] text-amber-800">Lab 2D (Số liệu)</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="askAiAboutCurrentLab()" class="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px]">
+              <i class="fa-solid fa-robot mr-1"></i>Hỏi Gia sư AI về thí nghiệm này
+            </button>
+          </div>
+        </div>
+
+        <div id="phet-wrapper" class="relative w-full h-[460px] bg-slate-900 rounded-2xl border-2 border-yellow-300 overflow-hidden">
+          <div id="phet-loader" class="absolute inset-0 z-10 bg-yellow-50/95 flex flex-col items-center justify-center gap-2 text-center p-4">
+            <div class="w-9 h-9 rounded-full border-4 border-yellow-300 border-t-amber-600 animate-spin"></div>
+            <p class="text-xs font-extrabold text-amber-950">Đang tải mô phỏng PhET Colorado...</p>
+          </div>
+          <iframe id="phet-iframe" class="w-full h-full border-0" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+
+        <div id="canvas-wrapper" class="hidden relative w-full h-80 bg-[#fffef9] rounded-2xl border-2 border-yellow-200 overflow-hidden">
+          <canvas id="sim-canvas" class="w-full h-full block"></canvas>
+        </div>
+
+        <div id="sim-controls" class="hidden bg-yellow-50/90 rounded-2xl p-4 border border-yellow-200 space-y-3 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- TAB 4: QUẢN TRỊ GIÁO VIÊN (CHỈ HIỆN KHI ĐĂNG NHẬP GV)  -->
+    <!-- ======================================================= -->
+    <section id="tab-teacher" class="hidden fade-in space-y-5">
+      <div class="bg-white rounded-3xl p-5 border-2 border-orange-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-orange-100 pb-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-amber-950 flex items-center gap-2">
+              <i class="fa-solid fa-chalkboard-user text-orange-600"></i>
+              <span>Bảng điều khiển Quản trị Giáo viên</span>
+            </h2>
+            <p class="text-xs text-amber-800">Thêm, sửa, xóa toàn bộ bài học, số lượng &amp; nội dung câu hỏi từng bài, công thức SI, dự án STEM và câu hỏi Giải cứu tàu ngầm.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="switchTeacherSubtab('lessons')" id="t-sub-lessons" class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-orange-500 text-white">Bài học &amp; Câu hỏi bài</button>
+            <button onclick="switchTeacherSubtab('submarine')" id="t-sub-submarine" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-orange-900 border border-orange-200">Game Tàu ngầm</button>
+            <button onclick="switchTeacherSubtab('summaries')" id="t-sub-summaries" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-orange-900 border border-orange-200">Công thức SI</button>
+            <button onclick="switchTeacherSubtab('stem')" id="t-sub-stem" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-orange-50 text-orange-900 border border-orange-200">Dự án STEM</button>
+          </div>
+        </div>
+
+        <div id="teacher-panel-content" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+  <!-- Auth Modal (Login / Register) -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border-2 border-yellow-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="auth-modal-title" class="text-lg font-extrabold text-amber-950">Đăng nhập tài khoản</h3>
+        <button onclick="closeModal('auth-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1 bg-yellow-100 p-1 rounded-xl">
+        <button id="auth-tab-login" onclick="setAuthModalMode('login')" class="py-1.5 rounded-lg text-xs font-extrabold bg-white text-amber-950 shadow-xs">Đăng nhập</button>
+        <button id="auth-tab-register" onclick="setAuthModalMode('register')" class="py-1.5 rounded-lg text-xs font-bold text-amber-800">Đăng ký mới</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-3 text-xs">
+        <div id="auth-fullname-wrap" class="hidden">
+          <label class="block font-bold text-amber-950 mb-1">Họ và tên (hiển thị trên BXH)</label>
+          <input id="auth-fullname" type="text" placeholder="VD: Nguyễn Minh Khoa (8A1)" class="w-full rounded-xl border border-yellow-300 px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="block font-bold text-amber-950 mb-1">Tên đăng nhập</label>
+          <input id="auth-username" type="text" required placeholder="VD: hocsinh1 hoặc giaovien" class="w-full rounded-xl border border-yellow-300 px-3 py-2.5" />
+        </div>
+        <div>
+          <label class="block font-bold text-amber-950 mb-1">Mật khẩu</label>
+          <input id="auth-password" type="password" required placeholder="Nhập mật khẩu..." class="w-full rounded-xl border border-yellow-300 px-3 py-2.5" />
+        </div>
+
+        <p id="auth-error" class="hidden text-rose-600 font-bold"></p>
+
+        <button type="submit" id="auth-submit-btn" class="w-full py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-amber-950 font-extrabold text-sm shadow-sm">
+          Đăng nhập
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- Lesson Quiz Modal -->
+  <div id="quiz-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border-2 border-yellow-300 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-start justify-between gap-2 border-b border-yellow-100 pb-3">
+        <div>
+          <span class="text-[11px] font-black uppercase text-amber-600">Ôn tập trắc nghiệm tích xu</span>
+          <h3 id="quiz-modal-title" class="text-base sm:text-lg font-extrabold text-amber-950"></h3>
+        </div>
+        <button onclick="closeModal('quiz-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="quiz-modal-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Generic Teacher CRUD Modal -->
+  <div id="crud-modal" class="hidden fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-6 shadow-2xl border-2 border-orange-200 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between border-b border-orange-100 pb-3">
+        <h3 id="crud-modal-title" class="text-base font-extrabold text-amber-950"></h3>
+        <button onclick="closeModal('crud-modal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="crud-modal-body" class="space-y-3 text-xs"></div>
+      <div class="flex gap-2 pt-2">
+        <button onclick="closeModal('crud-modal')" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">Hủy</button>
+        <button id="crud-modal-save" class="flex-1 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-extrabold text-xs">Lưu thay đổi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING AI TUTOR WIDGET (GÓC DƯỚI BÊN PHẢI, HIỆN MỌI TAB) ==================== -->
+  <div id="floating-ai-root" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <!-- Chat Drawer -->
+    <div id="ai-drawer" class="hidden mb-3 w-[92vw] max-w-[390px] h-[520px] bg-white rounded-3xl border-2 border-blue-200 flex flex-col overflow-hidden">
+      <div class="px-4 py-3 bg-gradient-to-r from-blue-600 to-indigo-700 text-white flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-lg">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <h4 class="text-sm font-extrabold leading-tight">Gia sư AI thông minh</h4>
+            <p id="ai-context-badge" class="text-[11px] text-blue-100">Hiểu ngữ cảnh • Socratic</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1">
+          <button onclick="resetFloatingAiChat()" class="p-1.5 rounded-lg hover:bg-white/15 text-blue-100" title="Làm mới hội thoại">
+            <i class="fa-solid fa-rotate-right text-xs"></i>
+          </button>
+          <button onclick="toggleFloatingAi()" class="p-1.5 rounded-lg hover:bg-white/15 text-blue-100" title="Thu gọn">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="ai-messages" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50 text-xs"></div>
+
+      <div class="p-3 bg-white border-t border-slate-200 shrink-0">
+        <form onsubmit="sendFloatingAiMessage(event)" class="flex items-center gap-2">
+          <input id="ai-input" type="text" placeholder="Hỏi Gia sư AI về bài học, công thức, tàu ngầm..." class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/40 focus:border-blue-500" />
+          <button id="ai-send-btn" type="submit" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shrink-0">
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button id="ai-fab-btn" onclick="toggleFloatingAi()" class="w-14 h-14 rounded-full bg-gradient-to-br from-blue-600 to-indigo-700 hover:from-blue-500 hover:to-indigo-600 text-white flex items-center justify-center text-2xl transition-transform active:scale-95 relative" title="Mở Gia sư AI">
+      <i class="fa-solid fa-robot"></i>
+      <span class="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-white"></span>
+    </button>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-amber-950 text-yellow-100 px-4 py-3 rounded-2xl shadow-lg border border-yellow-400/40 text-xs font-bold flex items-center gap-2">
+    <i id="toast-icon" class="fa-solid fa-circle-check text-yellow-300"></i>
+    <span id="toast-msg"></span>
+  </div>
+
+  <!-- ==================== MODULAR JAVASCRIPT FILES ==================== -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth.js"></script>
+  <script src="/static/js/knowledge.js"></script>
+  <script src="/static/js/game.js"></script>
+  <script src="/static/js/lab.js"></script>
+  <script src="/static/js/teacher.js"></script>
+  <script src="/static/js/ai_widget.js"></script>
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
